@@ -6,7 +6,7 @@ A collection of production-ready examples for the [GL Observability](https://git
 
 ### Prerequisites
 
-- Python 3.11–3.13
+- Python 3.12–3.13
 - [uv](https://docs.astral.sh/uv/) package manager
 - Docker (required for OTLP / Jaeger examples)
 - **Sentry DSN**: Can be created in Sentry. If you don't have access to Sentry, please ask the **infra team**.
@@ -72,6 +72,24 @@ uv run python traces/quickstart_sentry.py
 ```
 
 **Required env vars:** `SENTRY_DSN`, `ENVIRONMENT`, `RELEASE`
+
+---
+
+#### Quickstart — Sentry Backend over OTLP
+**File:** `traces/quickstart_sentry_otlp.py`
+
+Sends traces to [Sentry](https://sentry.io) over OTLP and errors to Sentry Issues. Each endpoint creates 2 child spans, each with 3 child spans of its own.
+
+```bash
+uv run python traces/quickstart_sentry_otlp.py
+```
+
+| Endpoint | Description |
+|---|---|
+| `GET /hello-world` | Nested spans trace |
+| `GET /error` | Nested spans trace with an error raised in the last span |
+
+**Required env vars:** `SENTRY_DSN`, `PROJECT_NAME`, `ENVIRONMENT`, `RELEASE`
 
 ---
 
@@ -143,6 +161,6 @@ uv run python logs/pii_ner_api_based.py
 | `RELEASE` | Release version (e.g. `project@1.0.0+a1b2c34`) | All |
 | `SENTRY_DSN` | Sentry DSN URL | Sentry examples |
 | `OTLP_ENDPOINT` | OTLP HTTP endpoint (e.g. `http://localhost:4318/v1/traces`) | OTLP example |
-| `PROJECT_NAME` | Service / project name | OTLP example, Sampler |
+| `PROJECT_NAME` | Service / project name | OTLP example, Sentry OTLP example, Sampler |
 | `NER_API_URL` | NER API endpoint for PII detection | NER PII example |
 | `NER_API_KEY` | API Key for NER API authentication | NER PII example |
